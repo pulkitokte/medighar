@@ -1,0 +1,66 @@
+.doctor-advice-section {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* 3 tiles in one row */
+.advice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.advice-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px 20px;
+  min-height: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.advice-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.advice-card h3 {
+  font-size: 1.15rem;
+  color: #00897b;
+  margin-bottom: 10px;
+}
+
+.advice-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.doctor-name {
+  font-size: 0.9rem;
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .advice-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .advice-grid {
+    grid-template-columns: 1fr;
+  }
+}

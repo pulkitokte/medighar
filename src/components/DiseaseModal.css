@@ -1,0 +1,107 @@
+/* Overlay */
+.mg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 32, 51, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Modal Box */
+.mg-modal-box {
+  background: linear-gradient(180deg, #e1f5fa 0%, #ffffff 100%);
+  color: #072033;
+  padding: 24px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  animation: popUp 0.3s ease;
+  position: relative;
+}
+
+/* Title */
+.mg-modal-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0c749e;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Section Headings */
+.mg-modal-content h3 {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  color: #0b5e7d;
+  font-weight: 700;
+}
+
+.mg-modal-content p {
+  margin: 0;
+  color: #072033;
+  line-height: 1.5;
+}
+
+/* Recommended */
+.mg-recommend {
+  background: rgba(12, 116, 158, 0.08);
+  color: #0c749e;
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Close Button */
+.mg-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: #0c749e;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.mg-close-btn:hover {
+  background: #095b7a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes popUp {
+  from {
+    transform: translateY(30px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Scrollbar styling */
+.mg-modal-box::-webkit-scrollbar {
+  width: 6px;
+}
+.mg-modal-box::-webkit-scrollbar-thumb {
+  background-color: #0c749e;
+  border-radius: 6px;
+}

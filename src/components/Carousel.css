@@ -1,0 +1,194 @@
+/* Carousel - full-bleed and fits viewport width even when inside centered wrappers */
+
+:root {
+  /* this value should match total navbar height in Navbar.css */
+  --nav-total: 98px; /* default; fine to override in Navbar.css */
+}
+
+/* avoid horizontal overflow */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* full-bleed trick to span whole viewport */
+.mg-carousel.full-bleed {
+  position: relative;
+  z-index: 1; /* 👈 lower than navbar */
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  height: calc(100vh - var(--nav-total));
+  overflow: hidden;
+  background: linear-gradient(180deg, #f6fbff, #e8f4ff);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* track & slide */
+.mg-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.mg-carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* background layer (image/gradient) */
+.mg-carousel-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform-origin: center;
+  will-change: transform;
+  z-index: 1;
+  filter: contrast(1.02) brightness(0.96);
+}
+
+/* subtle overlay so copy remains legible */
+.mg-carousel-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.2)
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* content wrapper */
+.mg-carousel-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6%;
+  box-sizing: border-box;
+}
+
+.mg-carousel-copy {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 28px 44px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(7, 12, 30, 0.12);
+  max-width: 700px;
+  text-align: center;
+}
+
+/* title / subtitle */
+.mg-carousel-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: #14204b;
+  margin: 0 0 8px;
+}
+.mg-carousel-sub {
+  margin: 0;
+  font-size: 18px;
+  color: #394455;
+}
+
+/* arrows */
+.mg-cbtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0c749e;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 22px;
+  box-shadow: 0 12px 28px rgba(7, 12, 30, 0.12);
+  z-index: 6;
+  transition: transform 0.18s ease;
+}
+.mg-cprev {
+  left: 28px;
+}
+.mg-cnext {
+  right: 28px;
+}
+.mg-cbtn:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* dots */
+.mg-carousel-dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+}
+.mg-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mg-dot.active {
+  background: #ffb86b;
+  width: 18px;
+}
+
+/* responsive */
+@media (max-width: 1024px) {
+  .mg-carousel.full-bleed {
+    height: calc(100vh - var(--nav-total));
+  }
+  .mg-carousel-copy {
+    padding: 20px 28px;
+    max-width: 520px;
+  }
+  .mg-carousel-title {
+    font-size: 26px;
+  }
+}
+@media (max-width: 600px) {
+  .mg-carousel.full-bleed {
+    height: calc(100vh - var(--nav-total));
+  }
+  .mg-carousel-copy {
+    padding: 14px 18px;
+    max-width: 92%;
+  }
+  .mg-carousel-title {
+    font-size: 20px;
+  }
+  .mg-cbtn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,139 @@
+import React, { useEffect, useRef, useState } from "react";
+import "./Carousel.css";
+
+export default function Carousel({ slides, autoPlay = 4000 }) {
+  const defaultSlides = [
+    {
+      id: 1,
+      title: "Trusted Medicines",
+      subtitle: "Genuine & quick delivery near you",
+      bg: "linear-gradient(135deg,#FFEEE0,#FFD6B6)",
+    },
+    {
+      id: 2,
+      title: "Doctor Advice",
+      subtitle: "Connect with certified doctors for online consult",
+      bg: "linear-gradient(135deg,#E8F3FF,#C7E0FF)",
+    },
+    {
+      id: 3,
+      title: "Local Pharmacies",
+      subtitle: "Find nearby pharmacies on the map",
+      bg: "linear-gradient(135deg,#EAFBEF,#CFF7E0)",
+    },
+  ];
+
+  const slidesToUse = slides && slides.length ? slides : defaultSlides;
+  const [index, setIndex] = useState(0);
+  const timerRef = useRef(null);
+  const touchStartX = useRef(null);
+
+  useEffect(() => {
+    startAuto();
+    return stopAuto;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, autoPlay]);
+
+  function startAuto() {
+    stopAuto();
+    if (autoPlay > 0) {
+      timerRef.current = setInterval(() => {
+        setIndex((i) => (i + 1) % slidesToUse.length);
+      }, autoPlay);
+    }
+  }
+  function stopAuto() {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }
+
+  function goPrev() {
+    stopAuto();
+    setIndex((i) => (i - 1 + slidesToUse.length) % slidesToUse.length);
+  }
+  function goNext() {
+    stopAuto();
+    setIndex((i) => (i + 1) % slidesToUse.length);
+  }
+
+  function handleTouchStart(e) {
+    touchStartX.current = e.touches[0].clientX;
+    stopAuto();
+  }
+  function handleTouchEnd(e) {
+    if (touchStartX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+    touchStartX.current = null;
+    startAuto();
+  }
+
+  return (
+    <section
+      className="mg-carousel"
+      onMouseEnter={stopAuto}
+      onMouseLeave={startAuto}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      aria-roledescription="carousel"
+    >
+      <div
+        className="mg-carousel-track"
+        style={{ transform: `translateX(-${index * 100}%)` }}
+      >
+        {slidesToUse.map((s) => (
+          <div
+            key={s.id}
+            className="mg-carousel-slide"
+            style={{ background: s.bg }}
+            role="group"
+            aria-label={`${s.title} - ${s.subtitle}`}
+          >
+            <div className="mg-carousel-inner app-container">
+              <div className="mg-carousel-copy">
+                <h3 className="mg-carousel-title">{s.title}</h3>
+                <p className="mg-carousel-sub">{s.subtitle}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button
+        className="mg-cbtn mg-cprev"
+        onClick={goPrev}
+        aria-label="Previous slide"
+      >
+        ‹
+      </button>
+      <button
+        className="mg-cbtn mg-cnext"
+        onClick={goNext}
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+
+      <div className="mg-carousel-dots" role="tablist" aria-label="Slide dots">
+        {slidesToUse.map((_, i) => (
+          <button
+            key={i}
+            className={`mg-dot ${i === index ? "active" : ""}`}
+            onClick={() => {
+              stopAuto();
+              setIndex(i);
+            }}
+            aria-label={`Go to slide ${i + 1}`}
+            aria-selected={i === index}
+            role="tab"
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

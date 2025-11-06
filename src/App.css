@@ -1,0 +1,327 @@
+/* src/App.css
+   Updated: matches existing Navbar.css theme, fixes spacing & fonts
+   Fonts: Rubik for headings/logo, Inter for UI
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Rubik:wght@500;700&display=swap');
+
+:root{
+  /* Colors - keep these consistent with Navbar.css */
+  --bg: #F6F8FB;           /* page background - soft cool */
+  --surface: #FFFFFF;      /* cards, navbar elements */
+  --text: #071226;         /* primary body text (deep navy) */
+  --muted: #6B7280;        /* secondary text */
+
+  --primary: #232766;      /* deep indigo/navy */
+  --primary-700: #191a4a;
+  --accent: #FFB86B;       /* warm amber (CTA) */
+  --accent-700: #ff9f3d;
+
+  --search-text: #0b1722;  /* search input text */
+  --search-placeholder: #97a0a9;
+
+  /* UI */
+  --glass: rgba(255,255,255,0.98);
+  --radius: 12px;
+  --shadow-sm: 0 6px 18px rgba(12,20,40,0.06);
+  --shadow-md: 0 14px 36px rgba(12,20,40,0.10);
+  --container-width: 1100px;
+
+  /* spacing helpers */
+  --gutter: 24px;
+}
+
+/* --- Reset / Base --- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  -webkit-font-kerning: normal;
+  -moz-font-feature-settings: "kern";
+}
+
+/* Links */
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* central app container used inside pages (aligns with navbar inner) */
+.app-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 20px var(--gutter);
+}
+
+/* Ensure main content doesn't hide under sticky navbar:
+   Navbar inner height is approx 64px + top/bottom pads -> use safe padding */
+.site-main {
+  padding-top: 88px; /* gives space for the sticky navbar + breathing room */
+  padding-bottom: 32px;
+}
+
+/* Headings / typography */
+.h1 {
+  font-family: "Rubik", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  margin: 0 0 8px 0;
+  color: var(--primary);
+}
+
+.h2 {
+  font-family: "Rubik", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+/* Page wrapper card */
+.page {
+  max-width: 980px;
+  margin: 0;
+  color: var(--text);
+}
+
+/* Utility row / center */
+.row { display:flex; gap:12px; align-items:center; }
+.center { display:flex; justify-content:center; align-items:center; }
+
+/* --- Basic components placeholders you'll use next --- */
+
+/* Carousel placeholder (replace with real slider later) */
+.carousel {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,252,0.9));
+  box-shadow: var(--shadow-sm);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* Medication types grid */
+.med-types {
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+.med-type {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+.med-type .title { font-weight:600; font-family: "Rubik", sans-serif; color: var(--primary-700); }
+
+/* Map placeholder */
+.map {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fff, #f7f8fa);
+  box-shadow: var(--shadow-sm);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Doctor advice / cards */
+.doctor-cards {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.doctor-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Small helpers */
+.small-muted { color: var(--muted); font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .med-types { grid-template-columns: repeat(2, 1fr); }
+  .doctor-cards { grid-template-columns: 1fr; }
+  .carousel { height: 180px; }
+  .site-main { padding-top: 96px; } /* slightly larger on small screens since navbar may be taller */
+}
+
+@media (max-width: 560px) {
+  .med-types { grid-template-columns: 1fr; }
+  .app-container { padding-left: 14px; padding-right: 14px; }
+  .h1 { font-size: 20px; }
+  .carousel { height: 150px; }
+  .site-main { padding-top: 104px; } /* provide comfortable spacing on tiny phones */
+}
+/* ===== Search Results Modal Styling ===== */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 32, 48, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.search-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+  padding: 24px;
+  animation: slideUp 0.4s ease;
+}
+
+.search-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #0c749e;
+  color: white;
+  border: none;
+  font-size: 1rem;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.search-close:hover {
+  background: #095b7a;
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Smooth scroll inside modal */
+.search-modal::-webkit-scrollbar {
+  width: 8px;
+}
+.search-modal::-webkit-scrollbar-thumb {
+  background: #0c749e;
+  border-radius: 6px;
+}
+.search-modal::-webkit-scrollbar-thumb:hover {
+  background: #095b7a;
+}
+/* =======================
+   🔵 Search Modal Overlay
+======================= */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(7, 32, 51, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.4s ease;
+}
+
+/* Modal Box */
+.search-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 85%;
+  max-width: 1100px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 150, 200, 0.25);
+  animation: slideUp 0.4s ease;
+  padding: 2rem;
+}
+
+/* Close Button */
+.search-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #0c749e;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.search-close:hover {
+  color: #007b9e;
+  transform: scale(1.2);
+}
+
+/* Scrollbar inside modal */
+.search-modal::-webkit-scrollbar {
+  width: 8px;
+}
+.search-modal::-webkit-scrollbar-thumb {
+  background: #0c749e;
+  border-radius: 6px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
