@@ -1,16 +1,49 @@
-# React + Vite
+# 💊 Medighar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Medighar** is a modern medical web application that connects users with trusted medicines, healthcare products, and wellness services — all in one place.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧠 Objective
+The main goal of Medighar is to make **medicine ordering and health guidance easy, fast, and reliable** for everyone.  
+It bridges the gap between patients and pharmacies by offering convenient access to authentic medicines and health advice online.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ⚙️ Technologies Used
+Medighar is built using the latest web technologies for speed, scalability, and great user experience:
 
-## Expanding the ESLint configuration
+- ⚛️ **React.js** – Component-based frontend framework  
+- 🎨 **CSS / Tailwind CSS** – For responsive and elegant styling  
+- 🧭 **Lucide React Icons** – For modern iconography  
+- ⚡ **Vite** – Fast bundler and development server  
+- 📍 **Google Maps Embed** – For location & pharmacy map integration  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📈 Features
+✅ Clean and responsive design  
+✅ Categorized medicine sections (Ayurveda, Allopathy, Homeopathy)  
+✅ Doctor advice & health tips section  
+✅ Contact and feedback form  
+✅ Map integration for nearby medical stores  
+✅ Fully modular components for easy updates  
+
+---
+
+## 🌍 Future Scope
+🚀 Integration of real-time pharmacy APIs for live stock and prices  
+💬 Online doctor consultation and appointment booking  
+🧠 AI-based health recommendations  
+📦 Medicine delivery tracking and user dashboard  
+
+---
+
+## 📬 Contact
+For suggestions or feedback, feel free to reach out via the **Contact Section** on the website.  
+**Developed by:** Pulkit Okte  
+**Project:** Medighar 🏥  
+
+---
+
+> “Your health, our priority — Medighar brings care to your doorstep.”
