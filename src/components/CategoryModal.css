@@ -1,0 +1,65 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.modal-card {
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 18px;
+  width: 380px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal-header h2 {
+  font-size: 1.8rem;
+  margin-top: 8px;
+  color: #0f766e;
+}
+
+.modal-icon {
+  font-size: 3rem;
+}
+
+.modal-desc {
+  margin: 18px 0 26px;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.close-btn {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.explore-btn {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.explore-btn:hover {
+  background: #0c5c55;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,67 +1,184 @@
+/* SECTION */
 .med-types {
-  padding: 80px 20px;
+  padding: 60px 20px 70px;
   background: linear-gradient(180deg, #f9faff 0%, #eef1ff 100%);
   text-align: center;
-  overflow: hidden;
 }
 
+/* HEADINGS */
 .med-heading {
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   font-weight: 700;
   color: #232766;
-  margin-bottom: 50px;
+  margin-bottom: 8px;
   letter-spacing: 0.4px;
 }
 
-.med-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
-  max-width: 1100px;
-  margin: 0 auto;
+/* .med-subheading {
+  max-width: 680px;
+  margin: 0 auto 40px;
+  font-size: 0.98rem;
+  color: #5a627f;
+} */
+
+.med-secondary-heading {
+  margin: 36px 0 24px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #233067;
 }
 
+/* GRID BASE */
+.med-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  justify-content: center;
+}
+
+/* 3-card row */
+.med-grid-primary {
+  grid-template-columns: repeat(3, 300px);
+  margin-bottom: 36px;
+}
+
+/* 4-card row */
+.med-grid-secondary {
+  grid-template-columns: repeat(4, 260px);
+}
+
+/* CARDS */
 .med-card {
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 6px 25px rgba(35, 39, 102, 0.1);
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(35, 39, 102, 0.12);
   overflow: hidden;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 
 .med-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 12px 40px rgba(35, 39, 102, 0.18);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 32px rgba(35, 39, 102, 0.18);
+}
+
+/* IMAGES */
+.med-img-wrap {
+  overflow: hidden;
 }
 
 .med-img {
   width: 100%;
-  height: 200px;
+  height: 160px;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
 
+.med-card:hover .med-img {
+  transform: scale(1.05);
+}
+
+/* CONTENT */
 .med-info {
-  padding: 20px;
+  padding: 16px 18px 18px;
 }
 
 .med-info h3 {
   color: #232766;
-  font-size: 1.3rem;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
   font-weight: 600;
 }
 
-.med-info p {
-  color: #555;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.med-desc {
+  color: #555f7a;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin-bottom: 10px;
 }
 
-/* ✨ Smooth reveal animation support */
-@media (prefers-reduced-motion: no-preference) {
-  .med-card {
-    will-change: transform, opacity;
+/* LISTS */
+.med-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.med-meta-block {
+  background: #f5f7ff;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.med-meta-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #303a78;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.med-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  color: #4e5674;
+  line-height: 1.35;
+}
+
+/* CTA BUTTON */
+.med-cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #0c749e;
+  color: #ffffff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.med-cta:hover {
+  background: #095b7a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(12, 116, 158, 0.28);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .med-grid-primary {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .med-grid-secondary {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .med-heading {
+    font-size: 1.9rem;
+  }
+  .med-subheading {
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+  .med-meta {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,137 @@
+/* ===== DOCTOR GRID ===== */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 30px;
+  padding: 0 1rem;
+}
+
+/* ===== CARD ===== */
+.doctor-card {
+  background: #ffffff;
+  padding: 28px 24px;
+  border-radius: 18px;
+  border: 1px solid #e1eeee;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,128,128,0.18);
+}
+
+/* ===== TEXT ===== */
+.doctor-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #006d63;
+  margin-bottom: 8px;
+}
+
+.doctor-speciality {
+  color: #00897b;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.doctor-details {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-row .icon {
+  color: #00897b;
+}
+
+.consultation {
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* ===== Availability Badge ===== */
+.availability {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.available {
+  background: #e6f8ec;
+  color: #118c4f;
+  border: 1px solid #8ae3af;
+}
+
+.not-available {
+  background: #ffecec;
+  color: #d63031;
+  border: 1px solid #ffb3b3;
+}
+
+/* ===== Rating ===== */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ffb302;
+}
+
+.star {
+  font-size: 1.3rem;
+}
+
+/* ===== BUTTONS ===== */
+.book-btn {
+  width: 100%;
+  padding: 14px;
+  background: #00897b;
+  color: white;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.25s ease;
+  box-shadow: 0 5px 18px rgba(0,128,128,0.25);
+}
+
+.book-btn:hover {
+  background: #006d63;
+  transform: translateY(-3px);
+}
+
+.call-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 50px;
+  border: 2px solid #00897b;
+  color: #00897b;
+  background: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.25s ease;
+}
+
+.call-btn:hover {
+  background: #00897b;
+  color: white;
+  transform: translateY(-3px);
+}

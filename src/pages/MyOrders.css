@@ -1,0 +1,102 @@
+.orders-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.orders-page h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #064663;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(15, 52, 96, 0.12);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.order-id {
+  font-size: 13px;
+  color: #607d94;
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background: #fff6cc;
+  color: #b58b00;
+}
+
+.status-accepted {
+  background: #e4f3ff;
+  color: #007bff;
+}
+
+.status-ready {
+  background: #d9ffe6;
+  color: #0a7641;
+}
+
+.status-delivered {
+  background: #d9fbe3;
+  color: #0a7e3a;
+}
+
+.status-cancelled {
+  background: #ffe0e0;
+  color: #b3261e;
+}
+
+.order-body p {
+  margin: 4px 0;
+}
+
+.med-list {
+  padding-left: 20px;
+  list-style: disc;
+}
+.order-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.cancel-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #ff3b30;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn:disabled {
+  background: #cfcfcf;
+  cursor: not-allowed;
+  color: #666;
+}

@@ -1,18 +1,40 @@
+// src/components/Navbar.jsx
 import React, { useState, useEffect, useRef } from "react";
 import "./Navbar.css";
-import { FaHome, FaSearch, FaUserCircle } from "react-icons/fa";
+import {
+  FaHome,
+  FaSearch,
+  FaSignOutAlt,
+  FaCog,
+  FaBox,
+  FaUser,
+  FaStore,
+} from "react-icons/fa";
+import { ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export default function Navbar({ onSearch = () => {} }) {
+export default function Navbar({
+  user,
+  onLogout,
+  onSearch = () => {},
+  resetSearch,
+}) {
   const [showSearch, setShowSearch] = useState(false);
   const [inputValue, setInputValue] = useState("");
+  const [showDropdown, setShowDropdown] = useState(false);
+
   const searchRef = useRef(null);
+  const dropdownRef = useRef(null);
   const navigate = useNavigate();
 
-  // ✅ Handle search input
+  useEffect(() => {
+    if (resetSearch !== undefined) {
+      setInputValue("");
+    }
+  }, [resetSearch]);
+
   const handleInputChange = (e) => setInputValue(e.target.value);
 
-  // ✅ Handle search submit
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (inputValue.trim() !== "") {
@@ -21,24 +43,34 @@ export default function Navbar({ onSearch = () => {} }) {
     }
   };
 
-  // ✅ Close when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (searchRef.current && !searchRef.current.contains(e.target)) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(e.target) &&
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target)
+      ) {
         setShowSearch(false);
+        setShowDropdown(false);
       }
     };
-    if (showSearch) document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showSearch]);
+  }, []);
 
-  // ✅ Redirects
   const handleLogin = () => navigate("/login");
   const handleSignup = () => navigate("/signup");
 
+  const handleLogout = () => {
+    onLogout();
+    alert("Logged out successfully.");
+    navigate("/");
+  };
+
   return (
-    <header className="mg-navbar" role="banner" aria-label="Main navigation">
-      {/* ===== Top strip ===== */}
+    <header className="mg-navbar">
+      {/* ===== Top Bar ===== */}
       <div className="mg-topbar">
         <div className="mg-topbar-inner">
           <div className="mg-logo-text">
@@ -46,19 +78,17 @@ export default function Navbar({ onSearch = () => {} }) {
             <span className="plus">+</span>
           </div>
           <div className="mg-contact">
-            Call Us Now Toll-FREE: <span>+91-99999-99999</span>
+            Call Us Toll-FREE: <span>+91-99999-99999</span>
           </div>
         </div>
       </div>
 
-      {/* ===== Navbar ===== */}
+      {/* ===== Navigation Main Bar ===== */}
       <div className="mg-navbar-inner">
         <div className="mg-left-group" ref={searchRef}>
-          {/* 🔍 Search */}
           <button
             className={`mg-search-btn ${showSearch ? "active" : ""}`}
             onClick={() => setShowSearch((prev) => !prev)}
-            aria-label="Search"
           >
             <FaSearch />
           </button>
@@ -83,28 +113,94 @@ export default function Navbar({ onSearch = () => {} }) {
 
         <div className="mg-spacer" />
 
-        {/* ===== Right side ===== */}
         <div className="mg-right">
+          {/* HOME */}
           <button className="mg-nav-btn" onClick={() => navigate("/")}>
             <FaHome className="mg-icon" />
             <span>Home</span>
           </button>
 
-          <button className="mg-nav-btn">
+          {/* SERVICES */}
+          <button className="mg-nav-btn" onClick={() => navigate("/services")}>
             <span>Services</span>
           </button>
 
-          {/* 🔹 Conditional Auth Buttons */}
-          <div className="mg-auth-buttons">
-            <button className="mg-nav-btn" onClick={handleLogin}>
-              <FaUserCircle className="mg-icon" />
-              <span>Login</span>
-            </button>
+          {/* PHARMACY - ALWAYS VISIBLE */}
+          <button
+            className="mg-nav-btn pharmacy-highlight"
+            onClick={() => navigate("/pharmacy")}
+          >
+            <FaStore className="mg-icon" />
+            <span>Pharmacy</span>
+          </button>
 
-            <button className="mg-nav-btn signup-btn" onClick={handleSignup}>
-              <span>Signup</span>
-            </button>
-          </div>
+          {!user ? (
+            <div className="mg-auth-buttons">
+              <button className="mg-login-btn" onClick={handleLogin}>
+                <FaUser className="mg-icon" />
+                <span>Login</span>
+              </button>
+              <button className="mg-signup-btn" onClick={handleSignup}>
+                <span>Signup</span>
+              </button>
+            </div>
+          ) : (
+            <div className="mg-profile-container" ref={dropdownRef}>
+              <button
+                className="mg-profile"
+                onClick={() => setShowDropdown((prev) => !prev)}
+              >
+                <img
+                  src={user.avatar || "https://i.pravatar.cc/150?img=32"}
+                  alt="User Avatar"
+                  className="mg-avatar-img"
+                />
+                <div className="mg-user-info">
+                  <span className="mg-name">
+                    {user.name || user.email?.split("@")[0]}
+                  </span>
+                  <span className="mg-user-role">
+                    {user.role === "pharmacist" ? "Pharmacy" : "Customer"}
+                  </span>
+                </div>
+                <ChevronDown
+                  className={`mg-arrow ${showDropdown ? "rotated" : ""}`}
+                  size={18}
+                />
+              </button>
+
+              <div
+                className={`mg-dropdown ${showDropdown ? "show" : ""}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button onClick={() => navigate("/profile")}>
+                  <FaUser /> My Profile
+                </button>
+
+                {user.role === "patient" && (
+                  <button onClick={() => navigate("/orders")}>
+                    <FaBox /> My Orders
+                  </button>
+                )}
+
+                {/* Pharmacy admin removed for now until rebuild */}
+                {false && (
+                  <button onClick={() => navigate("/admin/pharmacy-orders")}>
+                    <FaBox /> Pharmacy Orders
+                  </button>
+                )}
+
+                <button onClick={() => navigate("/settings")}>
+                  <FaCog /> Settings
+                </button>
+
+                <hr />
+                <button className="logout-btn" onClick={handleLogout}>
+                  <FaSignOutAlt /> Logout
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </header>

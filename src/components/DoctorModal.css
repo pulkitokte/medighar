@@ -1,0 +1,74 @@
+/* Matches DiseaseModal styling */
+.mg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,32,48,0.55);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  backdrop-filter: blur(6px);
+}
+
+.mg-modal-box {
+  background:white;
+  padding:24px;
+  border-radius:16px;
+  width:90%;
+  max-width:520px;
+  max-height:80vh;
+  overflow-y:auto;
+  position:relative;
+  box-shadow:0 14px 42px rgba(0,0,0,0.2);
+}
+
+.mg-close-btn {
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#0c749e;
+  color:white;
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:50%;
+  font-size:1.1rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.mg-close-btn:hover {
+  background:#095b7a;
+  transform:scale(1.05);
+}
+
+.mg-modal-title {
+  margin:0 0 4px 0;
+  font-size:1.4rem;
+  font-weight:700;
+  color:#0c749e;
+}
+
+.mg-modal-sub {
+  font-size:1rem;
+  color:#064663;
+  margin-bottom:14px;
+}
+
+.mg-cta {
+  background:#0c749e;
+  color:white;
+  padding:8px 14px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:none;
+  text-decoration:none;
+  font-weight:600;
+}
+.mg-cta.ghost {
+  background:#eaf8fc;
+  color:#0c749e;
+}

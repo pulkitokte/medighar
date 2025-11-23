@@ -1,0 +1,140 @@
+/* TOP-LAYER overlay – above navbar + disease modal + search modal  */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.45);
+  z-index: 99999 !important;
+  padding-top: 80px;       /* Fix navbar overlap */
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+}
+
+
+
+/* Main box */
+.booking-modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 24px 26px 26px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+/* Round X button */
+.booking-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #0c749e;
+  color: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
+  font-size: 18px;
+}
+.booking-close:hover {
+  transform: rotate(90deg) scale(1.06);
+  background: #095b7a;
+}
+
+/* Headings reused from DiseaseModal */
+.mg-modal-title {
+  margin: 8px 0 4px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #072033;
+}
+.mg-modal-sub {
+  margin: 0 0 10px;
+  color: #33586a;
+  font-size: 0.95rem;
+}
+
+/* ---------- Booking form styles ---------- */
+
+.mg-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.mg-booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mg-booking-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #264653;
+}
+
+.mg-booking-field input,
+.mg-booking-field select,
+.mg-booking-field textarea {
+  border-radius: 10px;
+  border: 1px solid #b8c6d1;
+  padding: 10px 12px;
+  font-size: 0.96rem;
+}
+
+.mg-booking-row {
+  display: flex;
+  gap: 10px;
+}
+.mg-booking-row .mg-booking-field {
+  flex: 1;
+}
+
+/* Actions */
+.mg-booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mg-cta {
+  background: #0c749e;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mg-cta:hover {
+  background: #095b7a;
+}
+
+.mg-cta.ghost {
+  background: transparent;
+  border: 2px solid #0c749e;
+  color: #0c749e;
+}
+
+/* small tweak for very small screens */
+@media (max-width: 560px) {
+  .booking-modal-box {
+    padding: 18px 16px 20px;
+  }
+  .booking-close {
+    width: 38px;
+    height: 38px;
+  }
+}

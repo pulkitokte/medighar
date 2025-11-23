@@ -1,16 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CategoryModal from "./CategoryModal";
 import "./HealthCategories.css";
 
 const categories = [
-  { id: "immunity", label: "Immunity", icon: "🛡️" },
-  { id: "skin", label: "Skin", icon: "✨" },
-  { id: "diabetes", label: "Diabetes", icon: "🩸" },
-  { id: "heart", label: "Heart", icon: "❤️" },
-  { id: "stress", label: "Stress", icon: "🧘‍♂️" },
-  { id: "sleep", label: "Sleep", icon: "😴" },
+  {
+    id: "immunity",
+    label: "Immunity",
+    icon: "🛡️",
+    desc: "Boost resistance and fight infections naturally.",
+  },
+  {
+    id: "skin",
+    label: "Skin",
+    icon: "✨",
+    desc: "Skincare solutions for acne, glow & aging concerns.",
+  },
+  {
+    id: "diabetes",
+    label: "Diabetes",
+    icon: "🩸",
+    desc: "Control sugar levels with diet & lifestyle guidance.",
+  },
+  {
+    id: "heart",
+    label: "Heart",
+    icon: "❤️",
+    desc: "Improve cardio health and prevent heart diseases.",
+  },
+  {
+    id: "stress",
+    label: "Stress",
+    icon: "🧘‍♂️",
+    desc: "Manage mental health & reduce anxiety effectively.",
+  },
+  {
+    id: "sleep",
+    label: "Sleep",
+    icon: "😴",
+    desc: "Fix sleep cycle and improve rest quality.",
+  },
 ];
 
-export default function HealthCategories({ onSelect }) {
+export default function HealthCategories() {
+  const [openModal, setOpenModal] = useState(null);
+  const navigate = useNavigate();
+
   return (
     <section className="health-cats">
       <div className="health-cats-inner app-container">
@@ -22,7 +57,7 @@ export default function HealthCategories({ onSelect }) {
             <button
               key={cat.id}
               className="hc-card"
-              onClick={() => onSelect && onSelect(cat.id)}
+              onClick={() => setOpenModal(cat)}
               role="listitem"
               aria-label={`Explore ${cat.label}`}
               type="button"
@@ -33,6 +68,14 @@ export default function HealthCategories({ onSelect }) {
           ))}
         </div>
       </div>
+
+      {openModal && (
+        <CategoryModal
+          data={openModal}
+          onClose={() => setOpenModal(null)}
+          onNavigate={() => navigate(`/category/${openModal.id}`)}
+        />
+      )}
     </section>
   );
 }

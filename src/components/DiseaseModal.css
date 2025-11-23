@@ -1,107 +1,206 @@
-/* Overlay */
-.mg-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 32, 51, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  animation: fadeIn 0.3s ease;
+.pharmacy-contact-section {
+  background: linear-gradient(to bottom, #dff6ff 0%, #f7fcff 40%, #ffffff 100%);
+  padding: 60px 16px 80px;
 }
 
-/* Modal Box */
-.mg-modal-box {
-  background: linear-gradient(180deg, #e1f5fa 0%, #ffffff 100%);
-  color: #072033;
-  padding: 24px;
-  border-radius: 16px;
-  width: 90%;
-  max-width: 600px;
-  max-height: 70vh;
-  overflow-y: auto;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  animation: popUp 0.3s ease;
-  position: relative;
+.pharmacy-contact-inner {
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-/* Title */
-.mg-modal-title {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #0c749e;
+.pharmacy-contact-header {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 28px;
 }
 
-/* Section Headings */
-.mg-modal-content h3 {
-  margin-top: 14px;
-  margin-bottom: 6px;
-  color: #0b5e7d;
+.pharmacy-contact-header h2 {
+  font-size: 2rem;
+  margin: 0;
+  color: #083b5c;
   font-weight: 700;
 }
 
-.mg-modal-content p {
-  margin: 0;
-  color: #072033;
-  line-height: 1.5;
+.pharmacy-contact-header p {
+  margin-top: 8px;
+  color: #4b5563;
+  font-size: 0.98rem;
 }
 
-/* Recommended */
-.mg-recommend {
-  background: rgba(12, 116, 158, 0.08);
-  color: #0c749e;
-  margin-top: 18px;
+/* Card */
+.pharmacy-form-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 22px 26px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+/* Grid for top section */
+.pharmacy-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.form-group input,
+.form-group textarea {
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 9px 11px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #0c749e;
+  box-shadow: 0 0 0 1px rgba(12, 116, 158, 0.2);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.required {
+  color: #dc2626;
+}
+
+/* Sections */
+.section-block {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.section-block h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #083b5c;
+}
+
+.section-sub {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Medicine rows */
+.medicine-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr auto;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.add-medicine-btn {
+  margin-top: 4px;
+  background: #ecf5ff;
+  border-radius: 999px;
+  border: 1px dashed #2563eb;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  color: #1d4ed8;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.add-medicine-btn:hover {
+  background: #dbeafe;
+}
+
+.remove-row-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 999px;
+  border: none;
+  padding: 6px 9px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  align-self: center;
+}
+
+/* Help text */
+.help-text {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Messages */
+.form-error,
+.form-success {
+  margin-top: 16px;
   padding: 10px 12px;
   border-radius: 10px;
-  font-weight: 600;
-  text-align: center;
+  font-size: 0.9rem;
 }
 
-/* Close Button */
-.mg-close-btn {
-  position: absolute;
-  top: 12px;
-  right: 14px;
+.form-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.form-success {
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Actions */
+.form-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form-actions button[type="submit"] {
   background: #0c749e;
-  border: none;
   color: white;
-  font-size: 1rem;
-  padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background 0.18s ease, transform 0.1s ease;
 }
-.mg-close-btn:hover {
+
+.form-actions button[type="submit"]:hover {
   background: #095b7a;
+  transform: translateY(-1px);
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes popUp {
-  from {
-    transform: translateY(30px) scale(0.98);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
+.form-actions button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: default;
 }
 
-/* Scrollbar styling */
-.mg-modal-box::-webkit-scrollbar {
-  width: 6px;
-}
-.mg-modal-box::-webkit-scrollbar-thumb {
-  background-color: #0c749e;
-  border-radius: 6px;
+/* Responsive */
+@media (max-width: 768px) {
+  .pharmacy-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medicine-row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .pharmacy-form-card {
+    padding: 18px 14px 22px;
+  }
 }

@@ -1,0 +1,87 @@
+.category-page {
+  background: #f9f9f9;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.category-hero {
+  background: linear-gradient(to right, #00897b, #00796b);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.category-icon {
+  font-size: 70px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+
+.category-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.category-desc {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+.category-body {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.category-info {
+  font-size: 19px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.category-btn {
+  background: #00897b;
+  color: white;
+  border: none;
+  padding: 14px 34px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 137, 123, 0.3);
+  transition: 0.3s ease;
+}
+
+.category-btn:hover {
+  background: #00796b;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 137, 123, 0.45);
+}
+.doctors-header {
+  text-align: center;
+  padding: 50px 20px;
+  background: #e0f7f4;
+}
+
+.doctors-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #00796b;
+}
+
+.doctors-header p {
+  font-size: 18px;
+  color: #444;
+  margin-top: 10px;
+}
+
+.doctors-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}

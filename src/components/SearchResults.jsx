@@ -1,164 +1,280 @@
-import React, { useEffect, useState } from "react";
+// src/components/SearchResults.jsx
+import React, { useState, useEffect } from "react";
 import "./SearchResults.css";
-import { FaTimes, FaStethoscope } from "react-icons/fa";
+import { FaTimes, FaStethoscope, FaUserMd } from "react-icons/fa";
+
+import { diseases } from "../data/diseases";
+import { doctors } from "../data/doctors";
+import { pharmacies } from "../data/pharmacies";
+
+import DiseaseModal from "./DiseaseModal";
+import DoctorModal from "./DoctorModal";
+import PharmacyModal from "./PharmacyModal";
+import BookingModal from "./BookingModal";
 
 export default function SearchResults({ query = "", onClose = () => {} }) {
   const [filteredDiseases, setFilteredDiseases] = useState([]);
+  const [filteredDoctors, setFilteredDoctors] = useState([]);
+  const [filteredPharmacies, setFilteredPharmacies] = useState([]);
   const [showAll, setShowAll] = useState(false);
 
-  // static dataset (10 diseases)
-  const diseases = [
-    {
-      name: "Diabetes",
-      symptoms:
-        "Frequent urination, increased thirst, fatigue, blurred vision.",
-      treatment:
-        "Maintain healthy diet, regular exercise, insulin or oral medication as prescribed.",
-      advice:
-        "Avoid sugary foods, monitor blood glucose regularly, and consult an endocrinologist.",
-    },
-    {
-      name: "Hypertension (High Blood Pressure)",
-      symptoms: "Headache, dizziness, shortness of breath, chest pain.",
-      treatment:
-        "Lifestyle changes, antihypertensive medication, reduced salt intake.",
-      advice:
-        "Exercise regularly, reduce stress, and monitor BP weekly to prevent complications.",
-    },
-    {
-      name: "Asthma",
-      symptoms: "Coughing, wheezing, shortness of breath.",
-      treatment: "Inhalers, corticosteroids, and avoiding allergens.",
-      advice:
-        "Avoid dust, smoke, and strong odors. Keep inhalers handy at all times.",
-    },
-    {
-      name: "Common Cold",
-      symptoms: "Runny nose, sore throat, sneezing, mild fever.",
-      treatment: "Rest, hydration, and over-the-counter medications.",
-      advice: "Maintain hygiene and boost immunity with Vitamin C.",
-    },
-    {
-      name: "Anemia",
-      symptoms: "Fatigue, pale skin, weakness, shortness of breath.",
-      treatment: "Iron supplements, diet rich in iron, folic acid, and B12.",
-      advice: "Eat leafy greens and consult your doctor for proper dosage.",
-    },
-    {
-      name: "Arthritis",
-      symptoms: "Joint pain, swelling, stiffness.",
-      treatment: "Anti-inflammatory drugs, physical therapy, joint exercises.",
-      advice: "Stay active, maintain a healthy weight, and use hot/cold packs.",
-    },
-    {
-      name: "Migraine",
-      symptoms: "Severe headache, nausea, light sensitivity.",
-      treatment: "Pain relief meds, rest, and avoiding triggers.",
-      advice:
-        "Keep a diary to identify triggers; maintain a regular sleep schedule.",
-    },
-    {
-      name: "COVID-19",
-      symptoms: "Fever, cough, loss of taste/smell, fatigue.",
-      treatment: "Rest, hydration, isolation, and prescribed antiviral meds.",
-      advice: "Stay vaccinated, wear masks, and maintain hygiene.",
-    },
-    {
-      name: "Allergy",
-      symptoms: "Sneezing, rash, watery eyes, congestion.",
-      treatment: "Antihistamines, decongestants, and allergen avoidance.",
-      advice: "Identify triggers and take preventive medication when needed.",
-    },
-    {
-      name: "Obesity",
-      symptoms: "Weight gain, fatigue, shortness of breath.",
-      treatment: "Diet, exercise, and behavioral therapy.",
-      advice:
-        "Avoid junk food, increase physical activity, and get regular checkups.",
-    },
-  ];
+  const [selectedDisease, setSelectedDisease] = useState(null);
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [selectedPharmacy, setSelectedPharmacy] = useState(null);
 
-  // filter when query changes. default featured: first 4 items
+  const [bookingDoctor, setBookingDoctor] = useState(null);
+  const [bookingDiseaseName, setBookingDiseaseName] = useState("");
+
   useEffect(() => {
-    setShowAll(false); // reset showAll when user changes query
+    setShowAll(false);
+
     const q = (query || "").trim().toLowerCase();
+
+    // --- Diseases filter ---
     if (q === "") {
       setFilteredDiseases(diseases.slice(0, 4));
     } else {
-      const matched = diseases.filter(
-        (d) =>
-          d.name.toLowerCase().includes(q) ||
-          d.symptoms.toLowerCase().includes(q) ||
-          d.treatment.toLowerCase().includes(q) ||
-          d.advice.toLowerCase().includes(q)
+      setFilteredDiseases(
+        diseases.filter((d) => {
+          const text = `${d.name} ${d.symptoms?.join(" ")} ${
+            d.description || ""
+          } ${d.tags?.join?.(" ") ?? ""}`.toLowerCase();
+          return text.includes(q);
+        })
       );
-      setFilteredDiseases(matched);
+    }
+
+    // --- Doctors filter ---
+    if (q === "") {
+      setFilteredDoctors(doctors.slice(0, 4));
+    } else {
+      setFilteredDoctors(
+        doctors.filter((doc) => {
+          const text = `${doc.name} ${doc.speciality} ${doc.location} ${
+            doc.skills?.join?.(" ") || ""
+          }`.toLowerCase();
+          return text.includes(q) || doc.speciality?.toLowerCase().includes(q);
+        })
+      );
+    }
+
+    // --- Pharmacies filter ---
+    if (q === "") {
+      setFilteredPharmacies(pharmacies.slice(0, 4));
+    } else {
+      setFilteredPharmacies(
+        pharmacies.filter((p) => {
+          const text = `${p.name} ${p.location} ${
+            p.medicines?.join?.(" ") || ""
+          }`.toLowerCase();
+          return (
+            text.includes(q) ||
+            p.medicines?.some((m) => m.toLowerCase().includes(q))
+          );
+        })
+      );
     }
   }, [query]);
 
-  const display = showAll ? diseases : filteredDiseases;
+  const showDiseases = showAll ? diseases : filteredDiseases;
+  const showDoctors = showAll ? doctors : filteredDoctors;
+  const showPharmacies = showAll ? pharmacies : filteredPharmacies;
+
+  const anyResults =
+    (showDiseases?.length ?? 0) > 0 ||
+    (showDoctors?.length ?? 0) > 0 ||
+    (showPharmacies?.length ?? 0) > 0;
+
+  const getRecommendedDoctor = (disease) => {
+    if (!disease?.specialist) return null;
+    return doctors.find((doc) =>
+      doc.speciality?.toLowerCase().includes(disease.specialist.toLowerCase())
+    );
+  };
+
+  const handleBookFromDisease = (doctor, diseaseName) => {
+    if (!doctor) return;
+    setBookingDoctor(doctor);
+    setBookingDiseaseName(diseaseName || "");
+  };
+
+  const handleCloseBooking = () => {
+    setBookingDoctor(null);
+    setBookingDiseaseName("");
+  };
 
   return (
-    <section className="sr-section" role="region" aria-label="Search results">
-      <button
-        className="sr-close"
-        aria-label="Close search results"
-        onClick={() => {
-          onClose();
-        }}
-      >
-        <FaTimes />
-      </button>
+    <>
+      {/* ============ ONLY MOUNT MODALS WHEN NEEDED ============ */}
+      {selectedDisease && (
+        <DiseaseModal
+          disease={selectedDisease}
+          onClose={() => setSelectedDisease(null)}
+          onBookDoctor={handleBookFromDisease}
+        />
+      )}
 
-      <header className="sr-header">
-        <h2 className="sr-title">
-          <FaStethoscope className="sr-icon" />
-          {query && query.trim() !== "" ? (
-            <>
-              Results for <span className="sr-quote">"{query}"</span>
-            </>
-          ) : (
-            "Featured Diseases"
+      {selectedDoctor && (
+        <DoctorModal
+          doctor={selectedDoctor}
+          onClose={() => setSelectedDoctor(null)}
+        />
+      )}
+
+      {selectedPharmacy && (
+        <PharmacyModal
+          pharmacy={selectedPharmacy}
+          onClose={() => setSelectedPharmacy(null)}
+        />
+      )}
+
+      {bookingDoctor && (
+        <BookingModal
+          doctor={bookingDoctor}
+          diseaseName={bookingDiseaseName}
+          onClose={handleCloseBooking}
+        />
+      )}
+
+      {/* ============ RESULTS PANEL ============ */}
+      <section className="sr-section" role="region" aria-label="Search results">
+        <button className="sr-close" onClick={onClose} aria-label="Close">
+          <FaTimes />
+        </button>
+
+        <header className="sr-header">
+          <h2 className="sr-title">
+            <FaStethoscope className="sr-icon" />
+            {query ? (
+              <>
+                Results for <span className="sr-quote">"{query}"</span>
+              </>
+            ) : (
+              "Featured Results"
+            )}
+          </h2>
+          <p className="sr-sub">
+            Showing curated results across Diseases, Doctors & Pharmacies.
+          </p>
+        </header>
+
+        <div className="sr-grid-wrap">
+          {/* === Diseases === */}
+          {showDiseases?.length > 0 && (
+            <section className="sr-section-block">
+              <div className="sr-section-head">
+                <h3>Diseases</h3>
+                <span className="sr-count">{showDiseases.length}</span>
+              </div>
+
+              <div className="sr-grid">
+                {showDiseases.map((d, i) => {
+                  const suggestedDoctor = getRecommendedDoctor(d);
+                  return (
+                    <article
+                      key={`d-${i}`}
+                      className="sr-card sr-card-disease"
+                      tabIndex={0}
+                      onClick={() => setSelectedDisease(d)}
+                    >
+                      <h3 className="sr-card-title">{d.name}</h3>
+                      <p className="sr-meta">
+                        <strong>Symptoms:</strong>{" "}
+                        {d.symptoms?.slice(0, 3)?.join(", ")}
+                        {d.symptoms?.length > 3 ? "…" : ""}
+                      </p>
+
+                      {suggestedDoctor && (
+                        <p className="sr-suggest-doc">
+                          <FaUserMd /> Suggested: {suggestedDoctor.name}
+                        </p>
+                      )}
+
+                      <div className="sr-card-foot">
+                        <button
+                          className="sr-open-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedDisease(d);
+                          }}
+                        >
+                          View Treatments
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
           )}
-        </h2>
-        <p className="sr-sub">
-          Quick guidance — static dataset. Use the “Show All Diseases” button to
-          view the complete list.
-        </p>
-      </header>
 
-      <div className="sr-grid-wrap">
-        <div className="sr-grid">
-          {display.length > 0 ? (
-            display.map((d, i) => (
-              <article key={i} className="sr-card" tabIndex={0}>
-                <h3 className="sr-card-title">{d.name}</h3>
-                <p>
-                  <strong>Symptoms:</strong> {d.symptoms}
-                </p>
-                <p>
-                  <strong>Treatment:</strong> {d.treatment}
-                </p>
-                <p>
-                  <strong>Advice:</strong> {d.advice}
-                </p>
-              </article>
-            ))
-          ) : (
-            <div className="sr-no">No results found for “{query}”.</div>
+          {/* === Doctors === */}
+          {showDoctors?.length > 0 && (
+            <section className="sr-section-block">
+              <div className="sr-section-head">
+                <h3>Doctors</h3>
+                <span className="sr-count">{showDoctors.length}</span>
+              </div>
+
+              <div className="sr-grid sr-grid-doctors">
+                {showDoctors.map((doc, i) => (
+                  <article
+                    key={`doc-${i}`}
+                    className="sr-card sr-card-doctor"
+                    tabIndex={0}
+                    onClick={() => setSelectedDoctor(doc)}
+                  >
+                    <div className="sr-doctor-row">
+                      <div className="sr-avatar">
+                        {doc.avatar ? (
+                          <img src={doc.avatar} alt="" />
+                        ) : (
+                          <FaUserMd />
+                        )}
+                      </div>
+                      <div className="sr-doctor-body">
+                        <h4 className="sr-card-title">{doc.name}</h4>
+                        <p className="sr-meta">
+                          {doc.speciality} • {doc.experience}
+                        </p>
+                        <p className="sr-meta small">
+                          {doc.location} • ⭐ {doc.rating}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="sr-card-foot">
+                      <button
+                        className="sr-open-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedDoctor(doc);
+                        }}
+                      >
+                        Book Appointment
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* === Pharmacies === */}
+          {!anyResults && (
+            <div className="sr-no">
+              No results found for “{query}”. Try searching: fever •
+              cardiologist • paracetamol
+            </div>
           )}
         </div>
-      </div>
 
-      <div className="sr-actions">
-        <button
-          className="sr-showall"
-          onClick={() => setShowAll((s) => !s)}
-          aria-pressed={showAll}
-        >
-          {showAll ? "Show Featured" : "Show All Diseases"}
-        </button>
-      </div>
-    </section>
+        <div className="sr-actions">
+          <button className="sr-showall" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Show Featured" : "Show All Results"}
+          </button>
+        </div>
+      </section>
+    </>
   );
 }

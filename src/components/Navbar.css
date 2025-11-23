@@ -1,6 +1,10 @@
 :root {
   --nav-top-height: 42px;
   --nav-bottom-height: 56px;
+  --primary-blue: #0c749e;
+  --light-blue: #b6e5f2;
+  --hover-blue: rgba(12, 116, 158, 0.1);
+  --text-dark: #072033;
 }
 
 /* Reset */
@@ -19,7 +23,9 @@ body {
   background: #a8dfe9;
   padding: 6px 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  z-index: 2000;
+  /* keep topbar above page content but below modal overlay */
+  z-index: 3100;
+  position: relative;
 }
 .mg-topbar-inner {
   display: flex;
@@ -35,10 +41,10 @@ body {
   font-size: 1.9rem;
   font-weight: 800;
   letter-spacing: 0.5rem;
-  color: #072033;
+  color: var(--text-dark);
 }
 .mg-logo-text .plus {
-  color: #0c749e;
+  color: var(--primary-blue);
   margin-left: 4px;
 }
 .mg-contact {
@@ -46,22 +52,23 @@ body {
   font-weight: 500;
 }
 .mg-contact span {
-  color: #0c749e;
+  color: var(--primary-blue);
 }
 
 /* ===== Navbar ===== */
+/* keep navbar above content but below modal overlay (modal z-index > 5000) */
 .mg-navbar {
   background: rgba(184, 227, 239, 0.96);
   position: sticky;
   top: 0;
-  z-index: 2100;
+  z-index: 3200; /* below overlay (we use 7000 for overlay) */
   backdrop-filter: blur(6px);
 }
 .mg-navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 24px;
+  padding: 6px 20px;
   height: var(--nav-bottom-height);
   position: relative;
 }
@@ -75,7 +82,7 @@ body {
 
 /* 🔍 Search icon button */
 .mg-search-btn {
-  background: #0c749e;
+  background: var(--primary-blue);
   border: none;
   color: #fff;
   border-radius: 50%;
@@ -85,8 +92,8 @@ body {
   transition: all 0.3s ease;
 }
 .mg-search-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(12, 116, 158, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(12, 116, 158, 0.25);
 }
 
 /* 🌟 Popup search box */
@@ -103,9 +110,9 @@ body {
   overflow: hidden;
   width: 250px;
   opacity: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: all 0.35s ease;
-  z-index: 2200;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+  transition: all 0.28s ease;
+  z-index: 3300; /* keep popup above navbar items */
 }
 .mg-search-popup.visible {
   transform: translateY(-50%) scaleX(1);
@@ -119,7 +126,7 @@ body {
   outline: none;
   padding: 8px 12px;
   font-size: 0.95rem;
-  color: #072033;
+  color: var(--text-dark);
 }
 .mg-search-input-popup::placeholder {
   color: #888;
@@ -127,13 +134,13 @@ body {
 
 /* Submit button */
 .mg-search-submit {
-  background: #0c749e;
+  background: var(--primary-blue);
   border: none;
   color: white;
   padding: 8px 12px;
   border-radius: 0 30px 30px 0;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.2s ease;
 }
 .mg-search-submit:hover {
   background: #095b7a;
@@ -153,15 +160,15 @@ body {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #072033;
+  color: var(--text-dark);
   font-weight: 600;
   padding: 8px 12px;
   border-radius: 10px;
-  transition: all 0.25s ease;
+  transition: all 0.18s ease;
 }
 .mg-nav-btn:hover {
-  background: rgba(12, 116, 158, 0.1);
-  color: #0c749e;
+  background: var(--hover-blue);
+  color: var(--primary-blue);
   transform: translateY(-1px);
 }
 
@@ -169,16 +176,14 @@ body {
   font-size: 1rem;
 }
 
-/* ===== Auth Buttons (Login / Signup) ===== */
-/* ===== Auth Buttons (Login / Signup) ===== */
+/* ===== Auth Buttons ===== */
 .mg-auth-buttons {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
-.mg-auth-buttons .mg-login-btn,
-.mg-auth-buttons .mg-signup-btn {
+.mg-login-btn,
+.mg-signup-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,50 +194,144 @@ body {
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
-
-/* Login button (outline style like other nav buttons) */
-.mg-auth-buttons .mg-login-btn {
+.mg-login-btn {
   background: transparent;
-  color: #072033;
+  color: var(--text-dark);
 }
-
-.mg-auth-buttons .mg-login-btn:hover {
-  background: rgba(12, 116, 158, 0.1);
-  color: #0c749e;
-  transform: translateY(-1px);
+.mg-login-btn:hover {
+  background: var(--hover-blue);
+  color: var(--primary-blue);
 }
-
-/* Signup button (filled primary style) */
-.mg-auth-buttons .mg-signup-btn {
-  background: #0c749e;
+.mg-signup-btn {
+  background: var(--primary-blue);
   color: white;
 }
-
-.mg-auth-buttons .mg-signup-btn:hover {
+.mg-signup-btn:hover {
   background: #095b7a;
-  transform: translateY(-1px);
 }
 
-/* ===== Profile Section (after login) ===== */
+/* ===== Profile Dropdown (with arrow + avatar) ===== */
 .mg-profile {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  background: linear-gradient(135deg, #0c749e, #0a6287);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(12, 116, 158, 0.28);
+  transition: all 0.25s ease;
 }
-.mg-avatar-icon {
-  font-size: 1.8rem;
-  color: #0c749e;
+.mg-profile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(12, 116, 158, 0.35);
 }
+
+.mg-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.mg-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
 .mg-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #072033;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
 }
-.mg-role {
-  font-size: 0.75rem;
-  color: #555;
+.mg-user-role {
+  font-size: 0.8rem;
+  color: #e0f4ff;
+}
+
+.mg-arrow {
+  color: white;
+  transition: transform 0.25s ease;
+}
+.mg-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* ===== Dropdown Menu ===== */
+.mg-dropdown {
+  position: absolute;
+  top: 115%;
+  right: 0;
+  background: linear-gradient(to bottom right, #eaf8fc, #d4f1f9);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(2,6,23,0.10);
+  width: 210px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 3350;
+  animation: fadeSlide 0.22s ease;
+  border: 1px solid rgba(12, 116, 158, 0.12);
+}
+.mg-dropdown.show {
+  display: flex;
+}
+.mg-dropdown button {
+  background: linear-gradient(135deg, #d2f2fa, #b6e5f2);
+  color: #033b52;
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.mg-dropdown button:hover {
+  background: linear-gradient(135deg, #b6e5f2, #91d7eb);
+  color: #0c749e;
+  transform: translateX(3px);
+}
+.mg-dropdown hr {
+  border: 0;
+  border-top: 1px solid rgba(12, 116, 158, 0.12);
+  margin: 4px 0;
+}
+
+/* 🔴 Logout Button */
+.mg-dropdown .logout-btn {
+  background: linear-gradient(135deg, #f25f5c, #d94a47);
+  color: #fff;
+  font-weight: 600;
+  justify-content: center;
+  border-radius: 0 0 14px 14px;
+}
+.mg-dropdown .logout-btn:hover {
+  background: #c93f3d;
+  transform: translateY(-1px);
+}
+
+/* ✨ Animation */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ===== Responsive ===== */
@@ -242,17 +341,14 @@ body {
     align-items: flex-start;
     gap: 8px;
   }
-
   .mg-right {
     flex-wrap: wrap;
     gap: 10px;
   }
-
   .mg-auth-buttons {
     justify-content: flex-start;
     width: 100%;
   }
-
   .mg-search-input-popup {
     width: 180px;
   }

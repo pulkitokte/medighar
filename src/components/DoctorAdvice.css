@@ -1,66 +1,75 @@
 .doctor-advice-section {
-  padding: 60px 20px;
-  background: #f9f9f9;
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   text-align: center;
 }
 
 .section-title {
-  font-size: 2rem;
-  margin-bottom: 40px;
-  font-weight: 600;
-  color: #222;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 50px;
+  letter-spacing: 0.4px;
 }
 
-/* 3 tiles in one row */
+/* CARD GRID */
 .advice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+/* CARD */
 .advice-card {
-  background: white;
-  border-radius: 16px;
-  padding: 25px 20px;
-  min-height: 220px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 32px 24px;
+  min-height: 250px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .advice-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  border-color: #0f766e;
 }
 
-.advice-card h3 {
-  font-size: 1.15rem;
-  color: #00897b;
-  margin-bottom: 10px;
+.advice-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 14px;
 }
 
-.advice-card p {
-  font-size: 0.95rem;
-  color: #555;
-  margin-bottom: 12px;
+.advice-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 20px;
 }
 
 .doctor-name {
-  font-size: 0.9rem;
-  color: #999;
+  font-size: 0.92rem;
+  color: #64748b;
   font-style: italic;
+  text-align: right;
+  letter-spacing: 0.3px;
 }
 
-/* Responsive tweaks */
-@media (max-width: 900px) {
-  .advice-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+/* RESPONSIVE */
 @media (max-width: 600px) {
-  .advice-grid {
-    grid-template-columns: 1fr;
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .advice-card {
+    padding: 26px 18px;
   }
 }

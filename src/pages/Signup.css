@@ -1,92 +1,287 @@
+/* =========================
+   Signup Page - Premium UX
+   ========================= */
+
+/* ---------- Page / Layout ---------- */
+.signup-wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #eaf8fc;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #073241;
+}
+
+/* LEFT IMAGE */
+.signup-image-section {
+  width: 50%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.signup-image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(1px);
+  transform: scale(1.06);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (min-width: 1001px) {
+  .signup-image-section img:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* RIGHT FORM AREA */
 .signup-container {
+  width: 50%;
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 80vh;
-  background-color: #eaf8fc;
+  align-items: flex-start;
+  padding: 48px 40px 100px;
+  box-sizing: border-box;
 }
 
+/* CARD */
 .signup-card {
-  background: white;
-  padding: 2.5rem 3rem;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  width: 400px;
-  text-align: center;
-}
-
-.signup-card h2 {
-  margin-bottom: 0.5rem;
-  color: #003b5c;
-}
-
-.signup-card p {
-  color: #555;
-  margin-bottom: 1.5rem;
-}
-
-.input-group {
+  background: #ffffff;
+  width: 82%;
+  max-width: 740px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(6, 30, 45, 0.08);
+  padding: 32px 40px;
   text-align: left;
-  margin-bottom: 1rem;
+  position: relative;
+  overflow: visible;
+}
+
+/* Header */
+.signup-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  color: #003b5c;
+  letter-spacing: -0.2px;
+}
+
+.signup-card p.intro {
+  margin: 0 0 18px 0;
+  color: #546a75;
+  font-size: 14px;
+}
+
+/* Avatar */
+.avatar-container {
+  display: flex;
+  justify-content: center;
+  margin: -74px 0 12px 0;
+  pointer-events: none;
+}
+
+.avatar-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid #0077b6;
+  padding: 8px;
+  background: #eaf8fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(2, 44, 70, 0.06);
+}
+
+/* ---------- Form Grid ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.full-width {
+  grid-column: 1 / 4;
+}
+
+/* Input Group */
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .input-group label {
-  display: block;
+  font-size: 13px;
   font-weight: 600;
   color: #003b5c;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
-.input-group input {
+.input-group input,
+.input-group select,
+.input-group textarea {
+  display: block;
   width: 100%;
-  padding: 10px;
-  border: 1.5px solid #bcd9e6;
+  padding: 10px 40px 10px 12px;
   border-radius: 8px;
+  border: 1.5px solid #d6e8f2;
+  background: #fbfeff;
   font-size: 15px;
-  transition: all 0.3s ease;
+  color: #073241;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.input-group input:focus {
-  border-color: #0077b6;
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
   outline: none;
-  box-shadow: 0 0 5px rgba(0, 119, 182, 0.3);
+  border-color: #0077b6;
+  box-shadow: 0 6px 20px rgba(0, 119, 182, 0.08);
 }
 
+/* Status / Validation */
+.input-group .status-icon {
+  position: absolute;
+  right: 10px;
+  top: 33px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-icon.check::before {
+  content: "✔";
+  color: #0f9d6a;
+  font-size: 14px;
+}
+
+.status-icon.cross::before {
+  content: "✖";
+  color: #d04437;
+  font-size: 14px;
+}
+
+/* Password */
+.password-group .password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.eye-icon:hover {
+  opacity: 1;
+}
+
+/* ---------- FIXED DATE INPUT (CALENDAR ICON PERFECTLY ALIGNED) ---------- */
+.input-group.date-group {
+  position: relative;
+}
+
+.date-group input[type="date"] {
+  padding-right: 40px;
+}
+
+/* Hide default calendar icon */
+.date-group input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  right: 0;
+  width: 100%;
+}
+
+/* Custom calendar icon */
+.date-icon {
+  position: absolute;
+  right: 12px;
+  top: 36px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.date-icon:hover {
+  opacity: 1;
+}
+
+/* ---------- Signup Button ---------- */
 .signup-btn {
   width: 100%;
-  padding: 10px;
-  background-color: #0077b6;
+  padding: 12px 14px;
+  margin-top: 16px;
+  border-radius: 10px;
   border: none;
-  border-radius: 8px;
-  color: white;
+  background: linear-gradient(180deg, #0077b6 0%, #00608f 100%);
+  color: #fff;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: opacity 0.12s ease;
 }
 
-.signup-btn:hover {
-  background-color: #005f8a;
+.signup-btn:active {
+  transform: translateY(1px);
 }
 
-.error-text {
-  color: red;
-  font-size: 14px;
-  margin-bottom: 10px;
+.signup-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.login-link {
-  margin-top: 1rem;
-  font-size: 14px;
-  color: #555;
+/* Responsive */
+@media (max-width: 1000px) {
+  .signup-wrapper {
+    flex-direction: column;
+  }
+  .signup-image-section {
+    width: 100%;
+    height: 260px;
+  }
+  .signup-container {
+    width: 100%;
+    padding: 24px 18px 80px;
+  }
+  .signup-card {
+    width: 96%;
+    padding: 22px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .full-width {
+    grid-column: 1 / 3;
+  }
 }
 
-.login-link a {
-  color: #0077b6;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.login-link a:hover {
-  text-decoration: underline;
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: 1 / 2;
+  }
 }

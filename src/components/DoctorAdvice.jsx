@@ -1,7 +1,7 @@
 import React from "react";
 import "./DoctorAdvice.css";
 
-export default function DoctorAdvice() {
+export default function DoctorAdvice({ hideTitle }) {
   const advices = [
     {
       title: "Stay Hydrated 💧",
@@ -37,12 +37,16 @@ export default function DoctorAdvice() {
 
   return (
     <section className="doctor-advice-section">
-      <h2 className="section-title">Doctor’s Advice & Health Tips</h2>
+      {/* Hide title when on Category Page */}
+      {!hideTitle && (
+        <h2 className="section-title">Doctor’s Advice &amp; Health Tips</h2>
+      )}
+
       <div className="advice-grid">
         {advices.map((tip, index) => (
           <div className="advice-card" key={index}>
-            <h3>{tip.title}</h3>
-            <p>{tip.desc}</p>
+            <h3 className="advice-title">{tip.title}</h3>
+            <p className="advice-desc">{tip.desc}</p>
             <span className="doctor-name">— {tip.doctor}</span>
           </div>
         ))}

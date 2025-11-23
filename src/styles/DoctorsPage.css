@@ -1,0 +1,120 @@
+/* ===============================
+   DOCTORS PAGE STYLING
+================================ */
+
+.doctors-page {
+  background-color: #ecfdf5; /* teal-50 */
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+.doctors-header {
+  background-color: #d1fae5; /* teal-100 */
+  padding: 4rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #b2f5ea;
+}
+
+.doctors-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #0f766e; /* teal-700 */
+}
+
+.doctors-subtitle {
+  font-size: 1.25rem;
+  margin-top: 0.6rem;
+  color: #134e4a; /* teal-800 */
+}
+
+.doctors-container {
+  max-width: 1200px;
+  margin: 3rem auto 0 auto;
+  padding: 0 1rem;
+}
+
+/* === Doctor Card Grid === */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 32px;
+}
+
+/* === Doctor Card === */
+.doctor-card {
+  background: #ffffff;
+  padding: 30px 26px;
+  border-radius: 18px;
+  border: 1px solid #e1eeee;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(0, 128, 128, 0.15);
+}
+
+.doctor-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #006d63;
+  margin-bottom: 10px;
+}
+
+.doctor-speciality {
+  font-size: 1.1rem;
+  color: #009688;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.doctor-details {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 8px;
+  line-height: 1.55rem;
+}
+
+/* Rating */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffb302;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* Book Button */
+.book-btn {
+  width: 100%;
+  padding: 14px;
+  background: #00897b;
+  color: #ffffff;
+  border-radius: 50px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: 0.25s ease;
+  box-shadow: 0 5px 18px rgba(0, 128, 128, 0.25);
+}
+
+.book-btn:hover {
+  background: #006d63;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 128, 128, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .doctors-title {
+    font-size: 2.1rem;
+  }
+  .doctors-subtitle {
+    font-size: 1rem;
+  }
+}
