@@ -21,16 +21,21 @@ import SearchResults from "./components/SearchResults";
 import ServicesPage from "./components/ServicesPage";
 import DoctorsPage from "./pages/DoctorsPage";
 import PharmacyPage from "./pages/PharmacyPage";
+import PharmacyOrdersAdmin from "./pages/PharmacyOrdersAdmin";
+import DoctorDashboard from "./pages/DoctorDashboard";
 
 import DoctorModal from "./components/DoctorModal";
 import BookingModal from "./components/BookingModal";
-import PharmacyRegister from "./pages/PharmacyRegister";
+
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import Category from "./pages/Category";
-
 import MyOrders from "./pages/MyOrders";
+
+import SignupChoice from "./pages/SignupChoice";
+import PatientSignup from "./pages/PatientSignup";
+import PharmacistSignup from "./pages/PharmacistSignup";
+import DoctorSignup from "./pages/DoctorSignup";
 
 import "./App.css";
 
@@ -41,17 +46,6 @@ function App() {
 
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [bookingDoctor, setBookingDoctor] = useState(null);
-
-  const openBooking = (doctor) => {
-    setSelectedDoctor(null);
-    setBookingDoctor(doctor);
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeBooking = () => {
-    setBookingDoctor(null);
-    document.body.style.overflow = "auto";
-  };
 
   useEffect(() => {
     const savedUser = localStorage.getItem("medigharUser");
@@ -68,6 +62,17 @@ function App() {
     setUser(null);
   };
 
+  const openBooking = (doctor) => {
+    setSelectedDoctor(null);
+    setBookingDoctor(doctor);
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeBooking = () => {
+    setBookingDoctor(null);
+    document.body.style.overflow = "auto";
+  };
+
   const handleSearch = (query) => {
     setSearchQuery(query);
     setShowResults(true);
@@ -78,9 +83,14 @@ function App() {
     setSearchQuery("");
   };
 
-  const ProtectedRoute = ({ children }) => {
-    return user ? children : <Navigate to="/login" replace />;
-  };
+  const ProtectedRoute = ({ children }) =>
+    user ? children : <Navigate to="/login" replace />;
+
+  const PharmacistRoute = ({ children }) =>
+    user?.role === "pharmacist" ? children : <Navigate to="/" replace />;
+
+  const DoctorRoute = ({ children }) =>
+    user?.role === "doctor" ? children : <Navigate to="/" replace />;
 
   return (
     <Router>
@@ -129,19 +139,19 @@ function App() {
               }
             />
 
+            <Route path="/signup" element={<SignupChoice />} />
             <Route
-              path="/signup"
-              element={
-                user ? (
-                  <Navigate to="/" replace />
-                ) : (
-                  <Signup onAuthSuccess={handleAuthSuccess} />
-                )
-              }
+              path="/signup/patient"
+              element={<PatientSignup onAuthSuccess={handleAuthSuccess} />}
             />
-
-            <Route path="/category/:id" element={<Category />} />
-            <Route path="/pharmacy" element={<PharmacyPage />} />
+            <Route
+              path="/signup/pharmacist"
+              element={<PharmacistSignup onAuthSuccess={handleAuthSuccess} />}
+            />
+            <Route
+              path="/signup/doctor"
+              element={<DoctorSignup onAuthSuccess={handleAuthSuccess} />}
+            />
 
             <Route
               path="/profile"
@@ -153,14 +163,6 @@ function App() {
             />
 
             <Route
-              path="/category/:id/doctors"
-              element={<DoctorsPage openBooking={openBooking} />}
-            />
-
-            <Route path="/pharmacy-register" element={<PharmacyRegister />} />
-            <Route path="/services" element={<ServicesPage />} />
-
-            <Route
               path="/orders"
               element={
                 <ProtectedRoute>
@@ -168,6 +170,31 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            <Route
+              path="/admin/pharmacy-orders"
+              element={
+                <PharmacistRoute>
+                  <PharmacyOrdersAdmin user={user} />
+                </PharmacistRoute>
+              }
+            />
+
+            <Route
+              path="/doctor/dashboard"
+              element={
+                <DoctorRoute>
+                  <DoctorDashboard user={user} />
+                </DoctorRoute>
+              }
+            />
+
+            <Route path="/category/:id" element={<Category />} />
+            <Route
+              path="/category/:id/doctors"
+              element={<DoctorsPage openBooking={openBooking} />}
+            />
+            <Route path="/pharmacy" element={<PharmacyPage />} />
           </Routes>
         </main>
 
@@ -191,6 +218,7 @@ function App() {
           <DoctorModal
             doctor={selectedDoctor}
             onClose={() => setSelectedDoctor(null)}
+            openBooking={openBooking}
           />
         )}
 

@@ -1,0 +1,104 @@
+.pharma-signup-page {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #d8f1ff;
+}
+
+.pharma-signup-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 800px;
+  padding: 42px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.pharma-signup-card h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: #064663;
+}
+
+.signup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #064663;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d4e8f1;
+  border-radius: 10px;
+  background: #f7fcff;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  cursor: pointer;
+  color: #0077b6;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.submit-btn {
+  grid-column: span 2;
+  background: #0077b6;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.error-text {
+  grid-column: span 2;
+  text-align: center;
+  color: red;
+  font-size: 14px;
+}
+
+.alt {
+  margin-top: 14px;
+  text-align: center;
+  color: #064663;
+}
+
+.alt span {
+  color: #0077b6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-btn {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,108 @@
+.patient-signup-page {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #d8f1ff;
+}
+
+.patient-signup-card {
+  background: #fff;
+  width: 100%;
+  max-width: 780px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.patient-signup-card h2 {
+  margin-bottom: 22px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: #064663;
+}
+
+/* GRID */
+.signup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #064663;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d4e8f1;
+  border-radius: 10px;
+  background: #f7fcff;
+}
+
+textarea {
+  height: 90px;
+  resize: none;
+}
+
+/* PASSWORD */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #0077b6;
+}
+
+/* BUTTON */
+.submit-btn {
+  grid-column: span 2;
+  background: #0077b6;
+  color: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.alt {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.alt span {
+  color: #0077b6;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.error-text {
+  grid-column: span 2;
+  color: red;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+  .full {
+    grid-column: span 1;
+  }
+}

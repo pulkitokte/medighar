@@ -1,0 +1,245 @@
+.doctor-dashboard-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px 40px;
+}
+
+.doctor-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #064663;
+  margin-bottom: 4px;
+}
+
+.doctor-subtitle {
+  font-size: 14px;
+  color: #6b7b88;
+  margin-bottom: 20px;
+}
+
+/* STATS */
+.doctor-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.doctor-stat-card {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doctor-stat-card .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #607d94;
+}
+
+.doctor-stat-card .value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.doctor-stat-card.total {
+  background: #eaf4ff;
+}
+.doctor-stat-card.pending {
+  background: #fff7dc;
+}
+.doctor-stat-card.accepted {
+  background: #e3f7ea;
+}
+.doctor-stat-card.completed {
+  background: #e6f5ff;
+}
+.doctor-stat-card.cancelled {
+  background: #ffe6e6;
+}
+
+/* FILTER */
+.doctor-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #455a64;
+}
+
+.doctor-filter-row select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d0dbe5;
+  font-size: 14px;
+}
+
+/* LIST */
+.doctor-bookings-table {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doctor-booking-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+.db-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.db-id {
+  font-size: 13px;
+  color: #607d94;
+  font-weight: 600;
+}
+
+.db-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* status colors */
+.status-pending {
+  background: #fff8d6;
+  color: #b98600;
+}
+.status-accepted {
+  background: #e3f7e9;
+  color: #1c8a49;
+}
+.status-completed {
+  background: #dbf0ff;
+  color: #0077c8;
+}
+.status-cancelled {
+  background: #ffe3e3;
+  color: #c13636;
+}
+
+.doctor-booking-card p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #37474f;
+}
+
+.db-notes {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #546e7a;
+}
+
+.db-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.db-actions button {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #064663;
+  color: #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.db-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(6, 70, 99, 0.3);
+}
+
+.db-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.db-view-btn {
+  background: #0e7490 !important;
+}
+
+/* MODAL */
+.db-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.db-modal-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.db-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.db-modal-id {
+  font-size: 13px;
+  color: #607d94;
+  margin-bottom: 10px;
+}
+
+.db-modal-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #dde5ef;
+}
+
+.db-modal-section h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #064663;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .doctor-stats-row {
+    flex-direction: column;
+  }
+
+  .db-actions {
+    flex-direction: column;
+  }
+
+  .db-modal-box {
+    margin: 0 16px;
+  }
+}

@@ -9,6 +9,7 @@ import {
   FaBox,
   FaUser,
   FaStore,
+  FaStethoscope,
 } from "react-icons/fa";
 import { ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -68,9 +69,15 @@ export default function Navbar({
     navigate("/");
   };
 
+  const roleLabel =
+    user?.role === "doctor"
+      ? "Doctor"
+      : user?.role === "pharmacist"
+      ? "Pharmacy"
+      : "Patient";
+
   return (
     <header className="mg-navbar">
-      {/* ===== Top Bar ===== */}
       <div className="mg-topbar">
         <div className="mg-topbar-inner">
           <div className="mg-logo-text">
@@ -83,7 +90,6 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* ===== Navigation Main Bar ===== */}
       <div className="mg-navbar-inner">
         <div className="mg-left-group" ref={searchRef}>
           <button
@@ -114,18 +120,15 @@ export default function Navbar({
         <div className="mg-spacer" />
 
         <div className="mg-right">
-          {/* HOME */}
           <button className="mg-nav-btn" onClick={() => navigate("/")}>
             <FaHome className="mg-icon" />
             <span>Home</span>
           </button>
 
-          {/* SERVICES */}
           <button className="mg-nav-btn" onClick={() => navigate("/services")}>
             <span>Services</span>
           </button>
 
-          {/* PHARMACY - ALWAYS VISIBLE */}
           <button
             className="mg-nav-btn pharmacy-highlight"
             onClick={() => navigate("/pharmacy")}
@@ -159,9 +162,7 @@ export default function Navbar({
                   <span className="mg-name">
                     {user.name || user.email?.split("@")[0]}
                   </span>
-                  <span className="mg-user-role">
-                    {user.role === "pharmacist" ? "Pharmacy" : "Customer"}
-                  </span>
+                  <span className="mg-user-role">{roleLabel}</span>
                 </div>
                 <ChevronDown
                   className={`mg-arrow ${showDropdown ? "rotated" : ""}`}
@@ -183,10 +184,15 @@ export default function Navbar({
                   </button>
                 )}
 
-                {/* Pharmacy admin removed for now until rebuild */}
-                {false && (
+                {user.role === "pharmacist" && (
                   <button onClick={() => navigate("/admin/pharmacy-orders")}>
                     <FaBox /> Pharmacy Orders
+                  </button>
+                )}
+
+                {user.role === "doctor" && (
+                  <button onClick={() => navigate("/doctor/dashboard")}>
+                    <FaStethoscope /> Doctor Dashboard
                   </button>
                 )}
 

@@ -1,4 +1,3 @@
-// src/pages/MyOrders.jsx
 import React, { useEffect, useState } from "react";
 import {
   collection,
@@ -15,6 +14,7 @@ import "./MyOrders.css";
 export default function MyOrders({ user }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState(null);
   const [cancelling, setCancelling] = useState(null);
 
   useEffect(() => {
@@ -54,10 +54,12 @@ export default function MyOrders({ user }) {
     }
   };
 
+  const steps = ["pending", "accepted", "ready", "delivered"];
+
   if (!user?.email) {
     return (
       <div className="orders-page">
-        <h2>My Pharmacy Orders</h2>
+        <h2>My Orders</h2>
         <p>Please login to view your orders.</p>
       </div>
     );
@@ -70,16 +72,14 @@ export default function MyOrders({ user }) {
       {loading ? (
         <p>Loading orders...</p>
       ) : orders.length === 0 ? (
-        <p>No orders found yet.</p>
+        <p>No orders placed yet.</p>
       ) : (
         <div className="orders-list">
           {orders.map((order) => (
             <div key={order.id} className="order-card">
               <div className="order-header">
-                <span className="order-id">Order: #{order.id.slice(0, 8)}</span>
-                <span
-                  className={`status-badge status-${order.status || "pending"}`}
-                >
+                <span className="order-id">Order #{order.id.slice(0, 8)}</span>
+                <span className={`status-badge status-${order.status}`}>
                   {order.status}
                 </span>
               </div>
@@ -110,12 +110,6 @@ export default function MyOrders({ user }) {
                   </>
                 )}
 
-                {order.notes && (
-                  <p className="order-notes">
-                    <strong>Notes:</strong> {order.notes}
-                  </p>
-                )}
-
                 {order.createdAt?.toDate && (
                   <p className="order-date">
                     Placed on: {order.createdAt.toDate().toLocaleString()}
@@ -123,19 +117,72 @@ export default function MyOrders({ user }) {
                 )}
               </div>
 
-              <button
-                className="cancel-btn"
-                disabled={order.status !== "pending" || cancelling === order.id}
-                onClick={() => cancelOrder(order.id)}
-              >
-                {order.status === "cancelled"
-                  ? "Cancelled"
-                  : cancelling === order.id
-                  ? "Cancelling..."
-                  : "Cancel Order"}
-              </button>
+              <div className="order-actions">
+                <button
+                  className="details-btn"
+                  onClick={() => setSelectedOrder(order)}
+                >
+                  View Details
+                </button>
+
+                <button
+                  className="cancel-btn"
+                  disabled={
+                    order.status !== "pending" || cancelling === order.id
+                  }
+                  onClick={() => cancelOrder(order.id)}
+                >
+                  {order.status === "cancelled"
+                    ? "Cancelled"
+                    : cancelling === order.id
+                    ? "Cancelling..."
+                    : "Cancel Order"}
+                </button>
+              </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {selectedOrder && (
+        <div className="modal-bg" onClick={() => setSelectedOrder(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <h2>Order Details</h2>
+
+            <div className="timeline-container">
+              {steps.map((step, i) => {
+                const isCompleted = steps.indexOf(selectedOrder.status) >= i;
+                return (
+                  <div className="timeline-step" key={i}>
+                    <div
+                      className={`timeline-dot ${isCompleted ? "done" : ""}`}
+                    ></div>
+                    {i < steps.length - 1 && (
+                      <div
+                        className={`timeline-line ${
+                          isCompleted ? "active" : ""
+                        }`}
+                      ></div>
+                    )}
+                    <span
+                      className={`timeline-label ${
+                        isCompleted ? "active-label" : ""
+                      }`}
+                    >
+                      {step}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <button
+              className="close-btn"
+              onClick={() => setSelectedOrder(null)}
+            >
+              Close
+            </button>
+          </div>
         </div>
       )}
     </div>

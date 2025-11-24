@@ -1,9 +1,12 @@
-// src/components/DoctorModal.jsx
 import React, { useEffect, useRef } from "react";
-import "./DoctorModal.css"; // small CSS file we will use below (optional). If you want, I'll provide content.
+import "./DoctorModal.css";
 import { FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 
-export default function DoctorModal({ doctor, onClose = () => {} }) {
+export default function DoctorModal({
+  doctor,
+  onClose = () => {},
+  openBooking,
+}) {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -19,71 +22,57 @@ export default function DoctorModal({ doctor, onClose = () => {} }) {
   if (!doctor) return null;
 
   return (
-    <div
-      className="mg-modal-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Doctor ${doctor.name}`}
-    >
-      <div className="mg-modal-box">
-        <button
-          ref={closeRef}
-          className="mg-close-btn"
-          onClick={onClose}
-          aria-label="Close doctor details"
-        >
-          ✖
+    <div className="mg-modal-overlay" onClick={onClose}>
+      <div
+        className="mg-modal-box"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Doctor ${doctor.name}`}
+      >
+        <button ref={closeRef} className="mg-close-btn" onClick={onClose}>
+          ✕
         </button>
 
         <h2 className="mg-modal-title">{doctor.name}</h2>
         <p className="mg-modal-sub">
-          {doctor.specialization} • {doctor.experience}
+          {doctor.speciality} • {doctor.experience} yrs experience
         </p>
 
         <div className="mg-modal-content">
           <p>
-            <strong>Location:</strong> {doctor.location}
-          </p>
-          <p>
-            <strong>Clinic / Hospital:</strong>{" "}
-            {doctor.clinic || "Not specified"}
-          </p>
-          <p>
-            <strong>Rating:</strong> {doctor.rating} / 5
-          </p>
-          <p>
-            <strong>Available:</strong>{" "}
-            {doctor.available
-              ? "Yes — available for booking"
-              : "Not currently available"}
+            <strong>Clinic / Location:</strong>{" "}
+            {doctor.clinicLocation || "Not specified"}
           </p>
 
-          {doctor.skills && (
-            <>
-              <h4>Special Skills</h4>
-              <ul>
-                {doctor.skills.map((s, i) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          {doctor.fees && (
+          {doctor.timings && (
             <p>
-              <strong>Consultation Fee:</strong> ₹{doctor.fees}
+              <strong>Timings:</strong> {doctor.timings}
             </p>
           )}
 
-          <div style={{ marginTop: 16, display: "flex", gap: 10 }}>
-            <a className="mg-cta" href={`tel:${doctor.contact}`}>
-              <FaPhone /> Call
-            </a>
-            {doctor.location && (
+          {doctor.phone && (
+            <p>
+              <strong>Phone:</strong> {doctor.phone}
+            </p>
+          )}
+
+          <div style={{ marginTop: 18, display: "flex", gap: 12 }}>
+            <button className="mg-cta" onClick={() => openBooking(doctor)}>
+              📅 Book Appointment
+            </button>
+
+            {doctor.phone && (
+              <a className="mg-cta ghost" href={`tel:${doctor.phone}`}>
+                <FaPhone /> Call
+              </a>
+            )}
+
+            {doctor.clinicLocation && (
               <a
                 className="mg-cta ghost"
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  doctor.location
+                  doctor.clinicLocation
                 )}`}
                 target="_blank"
                 rel="noreferrer"

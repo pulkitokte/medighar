@@ -2,12 +2,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./BookingModal.css";
+import { db } from "../firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export default function BookingModal({ doctor, diseaseName = "", onClose }) {
-  const closeRef = useRef(null);
+  const [loading, setLoading] = useState(false);
+  const [successMsg, setSuccessMsg] = useState("");
+
+  const user = JSON.parse(localStorage.getItem("medigharUser"));
+
   const [form, setForm] = useState({
-    name: "",
-    phone: "",
+    name: user?.name || "",
+    phone: user?.phone || "",
     age: "",
     gender: "",
     day: "",
@@ -17,7 +23,6 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
     symptoms: "",
   });
 
-  // dropdown options
   const days = Array.from({ length: 31 }, (_, i) =>
     String(i + 1).padStart(2, "0")
   );
@@ -36,6 +41,7 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
     "Dec",
   ];
   const years = ["2024", "2025", "2026"];
+
   const timeSlots = [
     "09:00 - 10:00 AM",
     "10:00 - 11:00 AM",
@@ -47,67 +53,61 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
   ];
 
   useEffect(() => {
-    if (doctor) {
-      document.body.style.overflow = "hidden";
-      setTimeout(() => closeRef.current?.focus(), 60);
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (doctor) document.body.style.overflow = "hidden";
+    return () => (document.body.style.overflow = "auto");
   }, [doctor]);
 
   if (!doctor) return null;
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const apptDate =
-      form.day && form.month && form.year
-        ? `${form.day}-${form.month}-${form.year}`
-        : "Not selected";
+    if (!user) {
+      alert("You must be logged in to book.");
+      return;
+    }
 
-    alert(
-      `Appointment request sent!\n\n` +
-        `Doctor: ${doctor.name}\n` +
-        (diseaseName ? `Concern: ${diseaseName}\n` : "") +
-        `Name: ${form.name}\n` +
-        `Phone: ${form.phone}\n` +
-        `Age: ${form.age || "N/A"} | Gender: ${form.gender || "N/A"}\n` +
-        `Date: ${apptDate}\n` +
-        `Slot: ${form.slot || "Not selected"}`
-    );
+    const apptDate = `${form.day}-${form.month}-${form.year}`;
 
-    onClose();
+    try {
+      setLoading(true);
+
+      await addDoc(collection(db, "doctorBookings"), {
+        doctorId: doctor.id, // FIXED - correct doctor identifier
+        doctorName: doctor.name,
+        speciality: doctor.speciality,
+
+        patientId: user.uid,
+        patientName: user.name,
+        phone: form.phone,
+        age: form.age,
+        gender: form.gender,
+        date: apptDate,
+        time: form.slot,
+        symptoms: form.symptoms,
+        healthIssue: diseaseName || "General",
+        status: "pending",
+        createdAt: serverTimestamp(),
+      });
+
+      setSuccessMsg("Appointment request sent successfully! 🎉");
+      setTimeout(() => onClose(), 1500);
+    } catch (err) {
+      console.error("Booking Error:", err);
+      alert("Something went wrong. Try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const bookingContent = (
-    <div
-      className="booking-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Book appointment with ${doctor.name}`}
-      onMouseDown={(e) => {
-        if (e.target.classList?.contains("booking-overlay")) onClose();
-      }}
-    >
-      <div
-        className="booking-modal-box"
-        role="document"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
-        <button
-          ref={closeRef}
-          className="booking-close"
-          onClick={onClose}
-          aria-label="Close booking form"
-        >
+  return createPortal(
+    <div className="booking-overlay" onClick={onClose}>
+      <div className="booking-modal-box" onClick={(e) => e.stopPropagation()}>
+        <button className="booking-close" onClick={onClose}>
           ✕
         </button>
 
@@ -117,13 +117,6 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
         </p>
 
         <form className="mg-booking-form" onSubmit={handleSubmit}>
-          {diseaseName && (
-            <div className="mg-booking-field">
-              <label>Disease / Concern</label>
-              <input value={diseaseName} disabled />
-            </div>
-          )}
-
           <div className="mg-booking-field">
             <label>Full Name</label>
             <input
@@ -131,7 +124,6 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
               value={form.name}
               onChange={handleChange}
               required
-              placeholder="Enter your full name"
             />
           </div>
 
@@ -142,8 +134,6 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
               value={form.phone}
               onChange={handleChange}
               required
-              type="tel"
-              placeholder="e.g. 98765 43210"
             />
           </div>
 
@@ -153,21 +143,18 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
               <input
                 name="age"
                 type="number"
-                min="0"
                 value={form.age}
                 onChange={handleChange}
-                placeholder="Age"
               />
             </div>
 
             <div className="mg-booking-field">
               <label>Gender</label>
               <select name="gender" value={form.gender} onChange={handleChange}>
-                <option value="">Select</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-                <option value="Prefer not to say">Prefer not to say</option>
+                <option>Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
               </select>
             </div>
           </div>
@@ -176,11 +163,9 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
             <div className="mg-booking-field">
               <label>Day</label>
               <select name="day" value={form.day} onChange={handleChange}>
-                <option value="">Day</option>
+                <option>Day</option>
                 {days.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
+                  <option key={d}>{d}</option>
                 ))}
               </select>
             </div>
@@ -188,11 +173,9 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
             <div className="mg-booking-field">
               <label>Month</label>
               <select name="month" value={form.month} onChange={handleChange}>
-                <option value="">Month</option>
+                <option>Month</option>
                 {months.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
+                  <option key={m}>{m}</option>
                 ))}
               </select>
             </div>
@@ -200,11 +183,9 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
             <div className="mg-booking-field">
               <label>Year</label>
               <select name="year" value={form.year} onChange={handleChange}>
-                <option value="">Year</option>
+                <option>Year</option>
                 {years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
+                  <option key={y}>{y}</option>
                 ))}
               </select>
             </div>
@@ -213,11 +194,9 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
           <div className="mg-booking-field">
             <label>Preferred Time Slot</label>
             <select name="slot" value={form.slot} onChange={handleChange}>
-              <option value="">Select time slot</option>
+              <option>Select time slot</option>
               {timeSlots.map((slot) => (
-                <option key={slot} value={slot}>
-                  {slot}
-                </option>
+                <option key={slot}>{slot}</option>
               ))}
             </select>
           </div>
@@ -226,25 +205,24 @@ export default function BookingModal({ doctor, diseaseName = "", onClose }) {
             <label>Symptoms / Notes</label>
             <textarea
               name="symptoms"
-              rows={3}
               value={form.symptoms}
               onChange={handleChange}
-              placeholder="Briefly describe your symptoms"
             />
           </div>
+
+          {successMsg && <p className="success-msg">{successMsg}</p>}
 
           <div className="mg-booking-actions">
             <button type="button" className="mg-cta ghost" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" className="mg-cta">
-              Confirm Booking
+            <button type="submit" className="mg-cta" disabled={loading}>
+              {loading ? "Sending..." : "Confirm Booking"}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
-
-  return createPortal(bookingContent, document.body);
 }

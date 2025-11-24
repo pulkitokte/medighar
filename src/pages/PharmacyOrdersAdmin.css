@@ -1,0 +1,360 @@
+.admin-orders-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.admin-page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #064663;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* STATS */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  background: #f2f2f2;
+}
+
+.stat-card.pending { background: #fff6cc; color: #b58b00; }
+.stat-card.accepted { background: #e4f3ff; color: #007bff; }
+.stat-card.ready { background: #ffe7cc; color: #b15b00; }
+.stat-card.delivered { background: #d9fbe3; color: #0a7e3a; }
+.stat-card.cancelled { background: #ffe0e0; color: #b3261e; }
+
+/* SEARCH */
+.search-wrapper {
+  margin: 15px 0 20px;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #dcdcdc;
+  font-size: 15px;
+}
+
+.search-wrapper input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.3);
+}
+
+/* ORDERS LIST */
+.admin-orders-table {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-order-row {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.admin-order-main {
+  flex: 1;
+}
+
+.admin-order-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.admin-order-id {
+  font-size: 13px;
+  color: #555;
+}
+
+.admin-order-date {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #607d94;
+}
+
+.med-list {
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 14px;
+}
+
+.admin-notes {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Status pill */
+.status-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background: #fff6cc;
+  color: #b58b00;
+}
+.status-accepted {
+  background: #e4f3ff;
+  color: #007bff;
+}
+.status-ready {
+  background: #ffe7cc;
+  color: #b15b00;
+}
+.status-delivered {
+  background: #d9fbe3;
+  color: #0a7e3a;
+}
+.status-cancelled {
+  background: #ffe0e0;
+  color: #b3261e;
+}
+
+/* ACTION BUTTONS */
+.admin-order-actions {
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.admin-status-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-status-buttons button {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: #007bff;
+  color: white;
+  transition: 0.2s ease;
+}
+
+.admin-status-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-status-buttons button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.35);
+}
+
+.admin-details-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #d0d7e2;
+  background: #f7f9fc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* MODAL */
+.admin-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.admin-modal-box {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 22px 24px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.admin-modal-id {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.admin-modal-section {
+  margin-top: 16px;
+}
+
+.admin-modal-section h4 {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+/* PRESCRIPTION GRID */
+.admin-prescription-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.admin-prescription-grid img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #e0e0e0;
+}
+
+/* TIMELINE */
+.admin-timeline-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.admin-timeline-step {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.admin-timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: #ccd8e0;
+  transition: 0.3s;
+}
+
+.admin-timeline-dot.done {
+  background: #007bff;
+  box-shadow: 0 0 6px #007bff;
+}
+
+.admin-timeline-line {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 100%;
+  height: 4px;
+  background: #ccd8e0;
+  transform: translateX(0);
+  z-index: -1;
+}
+
+.admin-timeline-line.active {
+  background: #007bff;
+}
+
+.admin-timeline-label {
+  margin-top: 6px;
+  display: block;
+  font-size: 12px;
+  color: #999;
+  text-transform: capitalize;
+}
+
+.admin-timeline-label.active-label {
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* CANCEL BRANCH (C1) */
+.admin-cancel-branch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 10px;
+}
+
+.admin-cancel-line {
+  width: 2px;
+  height: 20px;
+  background: #ffb3b3;
+  margin: 0 auto;
+}
+
+.admin-cancel-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  margin: 4px auto 2px;
+  box-shadow: 0 0 6px rgba(255,77,77,0.8);
+}
+
+.admin-cancel-label {
+  font-size: 11px;
+  color: #b3261e;
+  text-transform: capitalize;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .admin-order-row {
+    flex-direction: column;
+  }
+
+  .admin-order-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .admin-status-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-timeline-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .admin-timeline-line {
+    display: none;
+  }
+}
